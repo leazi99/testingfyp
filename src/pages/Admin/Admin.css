@@ -1,0 +1,8 @@
+.admin-chart-placeholder {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F1F5F9;
+  border-style: dashed;
+}
