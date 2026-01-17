@@ -1,90 +1,242 @@
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* Client Dashboard Redesign */
+
+.welcome-header {
   margin-bottom: 2rem;
 }
 
-.page-title {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: var(--text-main);
+.welcome-title {
+  font-family: 'Inter', sans-serif;
+  /* Ensure you have a nice font loaded, falling back to sans-serif */
+  font-size: 2.5rem;
+  /* Large and bold */
+  font-weight: 500;
+  color: #001e00;
+  /* Dark green/black */
+  letter-spacing: -0.02em;
 }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
+/* Onboarding Section */
+.onboarding-section {
   margin-bottom: 3rem;
 }
 
-.stat-card {
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #001e00;
+}
+
+.onboarding-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.onboarding-card {
   padding: 1.5rem;
+  height: 100%;
+  border: 1px solid #e2e8f0;
+  transition: box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
 }
 
-.stat-label {
-  color: var(--text-muted);
-  font-size: 0.875rem;
-  margin-bottom: 0.5rem;
+.onboarding-card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
-.stat-value {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--text-main);
+.onboarding-card.verified {
+  background-color: #f8fafc;
+  justify-content: space-between;
 }
 
-.section-subtitle {
-  font-size: 1.25rem;
-  font-weight: 600;
+.card-top {
   margin-bottom: 1rem;
 }
 
-.jobs-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.job-row {
+.icon-wrapper.success {
+  width: 32px;
+  height: 32px;
+  background-color: #dcfce7;
+  color: #166534;
+  border-radius: 50%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 1.25rem;
+  justify-content: center;
 }
 
-.job-title {
+.card-title {
+  font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
+  color: #001e00;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
 
-.job-meta {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+.onboarding-card.verified h3 {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #64748b;
+  text-decoration: none;
 }
 
-.status-badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
-  font-weight: 500;
+.card-desc {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.5;
 }
 
-.status-badge.active {
-  background-color: #DCFCE7;
-  /* Green 100 */
+.verified-badge {
+  align-self: flex-end;
   color: #166534;
-  /* Green 800 */
+  border: 1px solid #dcfce7;
+  background-color: #f0fdf4;
+  padding: 5px;
+  border-radius: 50%;
 }
 
-.status-badge.hiring {
-  background-color: #DBEAFE;
-  /* Blue 100 */
-  color: #1E40AF;
-  /* Blue 800 */
+/* Overview Section */
+.view-toggle {
+  display: flex;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
-/* Form Styles */
+.view-toggle button {
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+}
+
+.view-toggle button.active {
+  background-color: #001e00;
+  color: white;
+}
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.job-card-new {
+  min-height: 200px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #e2e8f0;
+}
+
+.job-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.icon-placeholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+}
+
+.icon-placeholder.draft {
+  background-color: #e2e8f0;
+}
+
+.more-menu {
+  color: #94a3b8;
+  cursor: pointer;
+  letter-spacing: 2px;
+}
+
+.job-title-new {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #001e00;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-pill.draft {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.status-pill.active {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.job-meta-new {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.create-job-card {
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  cursor: pointer;
+  color: #14a800;
+  /* Upwork Green */
+  background-color: #f8fafc;
+  transition: background 0.2s;
+}
+
+.create-job-card:hover {
+  background-color: #f0fdf4;
+  border-color: #14a800;
+}
+
+.create-job-card span {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+/* Post Job Form (Keep existing styles or adapt) */
+.post-job-page .page-title {
+  margin-bottom: 1.5rem;
+  color: #001e00;
+}
+
 .form-card {
   max-width: 800px;
 }

@@ -11,19 +11,50 @@ const Signup = () => {
   const [role, setRole] = useState('client'); // 'client' or 'freelancer'
   const [loading, setLoading] = useState(false);
 
-  const handleSignup = (e) => {
+  const [error, setError] = useState('');
+
+  const handleSignup = async (e) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate signup
-    setTimeout(() => {
-      setLoading(false);
+    setError('');
+
+    const formData = new FormData(e.target);
+    const firstName = formData.get('firstName');
+    const lastName = formData.get('lastName');
+    const email = formData.get('email');
+    const password = formData.get('password');
+
+    try {
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: `${firstName} ${lastName}`,
+          email,
+          password,
+          role
+        })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || 'Signup failed');
+      }
+
+      localStorage.setItem('userInfo', JSON.stringify(data));
       if (role === 'client') {
         navigate('/client');
       } else {
         navigate('/freelancer');
       }
-    }, 1500);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
+
 
   return (
     <div className="auth-page">
@@ -59,12 +90,14 @@ const Signup = () => {
         </div>
 
         <form onSubmit={handleSignup} className="auth-form">
+          {error && <div className="auth-error" style={{ color: 'red', marginBottom: '1rem', textAlign: 'center' }}>{error}</div>}
           <div className="form-row two-col">
-            <Input label="First Name" placeholder="John" icon={User} required />
-            <Input label="Last Name" placeholder="Doe" icon={User} required />
+            <Input name="firstName" label="First Name" placeholder="John" icon={User} required />
+            <Input name="lastName" label="Last Name" placeholder="Doe" icon={User} required />
           </div>
 
           <Input
+            name="email"
             label="Email Address"
             placeholder="you@example.com"
             type="email"
@@ -72,6 +105,7 @@ const Signup = () => {
             required
           />
           <Input
+            name="password"
             label="Password"
             placeholder="Create a password"
             type="password"

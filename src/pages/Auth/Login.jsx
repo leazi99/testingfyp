@@ -10,15 +10,44 @@ const Login = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e) => {
+  const [error, setError] = useState('');
+
+  const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate login
-    setTimeout(() => {
+    setError('');
+
+    const formData = new FormData(e.target);
+    const email = formData.get('email');
+    const password = formData.get('password');
+
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || 'Login failed');
+      }
+
+      localStorage.setItem('userInfo', JSON.stringify(data));
+
+      if (data.role === 'client') {
+        navigate('/client');
+      } else if (data.role === 'freelancer') {
+        navigate('/freelancer');
+      } else {
+        navigate('/');
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
       setLoading(false);
-      // For demo, just redirect to client dashboard
-      navigate('/client');
-    }, 1500);
+    }
   };
 
   return (
@@ -30,7 +59,9 @@ const Login = () => {
         </div>
 
         <form onSubmit={handleLogin} className="auth-form">
+          {error && <div className="auth-error" style={{ color: 'red', marginBottom: '1rem', textAlign: 'center' }}>{error}</div>}
           <Input
+            name="email"
             label="Email Address"
             placeholder="you@example.com"
             type="email"
@@ -38,6 +69,7 @@ const Login = () => {
             required
           />
           <Input
+            name="password"
             label="Password"
             placeholder="••••••••"
             type="password"

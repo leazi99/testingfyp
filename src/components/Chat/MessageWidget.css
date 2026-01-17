@@ -1,0 +1,254 @@
+.message-widget {
+  position: relative;
+  margin-left: auto;
+  /* Push to right in flex container */
+  margin-right: 20px;
+}
+
+.widget-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: #64748b;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.widget-toggle:hover {
+  color: #3b82f6;
+  background-color: #f1f5f9;
+  border-radius: 50%;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #ef4444;
+  color: white;
+  font-size: 0.65rem;
+  padding: 2px 5px;
+  border-radius: 10px;
+  border: 2px solid white;
+}
+
+.widget-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  /* Align right edge */
+  width: 380px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  z-index: 1000;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.widget-header {
+  padding: 12px 16px;
+  background-color: #1e293b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.widget-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.widget-actions button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.widget-search {
+  padding: 10px 15px;
+  border-bottom: 1px solid #f1f5f9;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.widget-search .search-icon {
+  position: absolute;
+  left: 25px;
+  color: #94a3b8;
+}
+
+.widget-search input {
+  width: 100%;
+  padding: 8px 10px 8px 35px;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.widget-tabs {
+  display: flex;
+  padding: 0 15px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.widget-tabs span {
+  padding: 10px 5px;
+  margin-right: 15px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.widget-tabs span.active {
+  color: #1e293b;
+  border-bottom-color: #1e293b;
+}
+
+.widget-tabs span.requests {
+  margin-left: auto;
+  color: #3b82f6;
+}
+
+.widget-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.widget-item {
+  display: flex;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #f8fafc;
+  transition: background 0.1s;
+  position: relative;
+}
+
+.widget-item:hover {
+  background-color: #f8fafc;
+}
+
+.widget-avatar {
+  width: 40px;
+  height: 40px;
+  background-color: #e0f2fe;
+  /* Light blue */
+  color: #0284c7;
+  border-radius: 5px;
+  /* Square-ish rounded, like freelancer */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  margin-right: 12px;
+  position: relative;
+  font-size: 1.1rem;
+}
+
+.status-dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  background-color: #22c55e;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.widget-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.widget-top {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.widget-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #0f172a;
+  margin-right: 5px;
+}
+
+.widget-handle {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-right: auto;
+}
+
+.widget-time {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.widget-last-msg {
+  font-size: 0.85rem;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.no-messages {
+  padding: 2rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.unread-count {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  background-color: #ec4899;
+  /* Pinkish red */
+  color: white;
+  font-size: 0.75rem;
+  height: 18px;
+  min-width: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  padding: 0 5px;
+}
+
+.widget-footer {
+  padding: 10px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  background-color: #f8fafc;
+}
+
+.widget-footer button {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.widget-footer button:hover {
+  text-decoration: underline;
+}
